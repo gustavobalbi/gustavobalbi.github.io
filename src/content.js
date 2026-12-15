@@ -78,7 +78,7 @@ export const content = {
     path: [
       { when: "2024", what: "Sistemas de Informação", detail: "Ingresso na UFPA" },
       { when: "2025", what: "Pesquisa em IA", detail: "PIBIC e monitoria de programação" },
-      { when: "dez/2025", what: "Desenvolvedor Django", detail: "Sistema web em produção no Azure" },
+      { when: "nov/2025", what: "Desenvolvedor Django", detail: "Sistema web em produção no Azure" },
       { when: "mar/2026", what: "Analista de Dados", detail: "Pipelines, BI e banco de dados" },
       { when: "Hoje", what: "Software e dados" },
     ],
@@ -86,7 +86,7 @@ export const content = {
       title: "Sobre",
       paragraphs: [
         "Meu trabalho fica na interseção entre desenvolvimento e dados. Na Revemar, grupo de concessionárias com operação no Norte e Nordeste, cuidei do ciclo completo de dados: extração do Oracle, transformação, carga em SQL Server e entrega em Power BI, além de desenvolver uma aplicação web para entrada de dados que alimenta o banco e os relatórios.",
-        "Antes disso, desenvolvi em Django um sistema institucional publicado no Azure. Na universidade, pesquiso aplicações de redes neurais a dados ambientais da Amazônia.",
+        "Hoje desenvolvo na FC Sistemas um ERP de gestão de clínicas em C# e ASP.NET Core e, na ASPARÁ, um sistema em Django publicado no Azure. Na universidade, pesquisei aplicações de redes neurais a dados ambientais da Amazônia.",
         "Gosto de problemas em que o código precisa conversar com o negócio: entender a regra, modelar o dado certo e entregar algo que as pessoas realmente usem.",
       ],
     },
@@ -95,6 +95,18 @@ export const content = {
       stackLabel: "Stack",
       siteLabel: "Ver site no ar",
       items: [
+        {
+          role: "Desenvolvedor Full Stack",
+          org: "FC Sistemas",
+          when: "jul/2025 – atual",
+          points: [
+            "Funcionalidades e correções no NetDoctor Web, ERP de gestão de clínicas em migração de VB6 para C# e ASP.NET Core.",
+            "Uma branch por funcionalidade ou correção, com pull requests e desenvolvimento assistido por IA (Claude Code).",
+            "Migração, restauração e atualização de bancos SQL Server de clientes com scripts T-SQL.",
+            "Pacotes para atualização remota, instalação do sistema, levantamento de requisitos, treinamento e suporte.",
+          ],
+          stack: "C#, ASP.NET Core, Entity Framework Core, SQL Server, JavaScript, PowerShell",
+        },
         {
           role: "Analista de Dados",
           org: "Revemar",
@@ -113,11 +125,12 @@ export const content = {
         {
           role: "Desenvolvedor Django",
           org: "ASPARÁ (Associação de Servidores Públicos)",
-          when: "dez/2025 – mar/2026",
+          when: "nov/2025 – atual",
           points: [
             "Sistema web institucional em Django publicado em produção no Azure, com área autenticada e diferentes níveis de acesso.",
             "Modelagem do banco em SQL Server para formulários, usuários e permissões.",
             "Análise exploratória dos formulários recebidos com Pandas e Plotly.",
+            "83 testes automatizados, branches separadas para produção e homologação e deploy com GitHub Actions.",
             "Contato direto com a gestão da associação para definir requisitos, apresentar o andamento e validar as entregas.",
           ],
           stack: "Python, Django, SQL Server, Azure, Pandas, Plotly",
@@ -129,7 +142,7 @@ export const content = {
           when: "2025 – 2026",
           points: [
             "Modelos supervisionados para classificar o risco de focos de incêndio na Amazônia Legal, comparando uma rede neural MLP a um baseline de Random Forest.",
-            "Responsável pelo pipeline do projeto: pré-processamento, experimentação e avaliação. O MLP chegou a cerca de 95% de acurácia (F1-macro de 0,94).",
+            "Responsável pelo pipeline do projeto: pré-processamento, experimentação e avaliação. Com dados reais da NASA, do INPE e de clima, o MLP chegou a cerca de 76% de acurácia (F1-macro de 0,62).",
           ],
           stack: "Python, scikit-learn, Pandas",
         },
@@ -147,6 +160,22 @@ export const content = {
       repoLabel: "Ver repositório",
       items: [
         {
+          name: "Claims reconciliation",
+          context: "Estudo de caso",
+          description:
+            "Conciliação de cobranças de clientes com notas fiscais. Aponta divergências, separa os casos para revisão humana e tem 48 testes automatizados, além de um registro de como a IA foi usada e onde foi corrigida.",
+          stack: "Python, pandas, pytest",
+          url: repo("claims-reconciliation"),
+        },
+        {
+          name: "Cambará",
+          context: "Estudo de caso",
+          description:
+            "Sistema de vendas imobiliárias com vendas e distratos em transações no banco, dashboards e um assistente de IA que transforma perguntas em SQL somente de leitura.",
+          stack: "Python, Django, SQLite, Docker, Gemini",
+          url: repo("realestate-ops-dashboard"),
+        },
+        {
           name: "Excel Online",
           context: "Profissional, Revemar",
           description:
@@ -158,15 +187,15 @@ export const content = {
           name: "Bus tracking pipeline",
           context: "Pessoal",
           description:
-            "Pipeline ELT de alta frequência com posições em tempo real dos ônibus de São Paulo (API Olho Vivo). Dados crus em JSON na camada bronze, transformação em camadas com dbt e testes de qualidade, orquestração no Airflow rodando em Docker.",
-          stack: "Python, dbt, Apache Airflow, Docker, Azure SQL",
+            "Pipeline ELT com posições em tempo real dos ônibus de São Paulo (API Olho Vivo). Dados crus em JSON na camada bronze e transformação com dbt. Em desenvolvimento: testes, camada gold e agendamento no Airflow.",
+          stack: "Python, dbt, Docker, Azure SQL",
           url: repo("bus-tracking-pipeline"),
         },
         {
           name: "Classificação de risco de queimada",
           context: "Pesquisa, PIBIC/UFPA",
           description:
-            "Classificação do risco de focos de incêndio na Amazônia Legal com aprendizado de máquina. Rede neural MLP comparada a um Random Forest, com cerca de 95% de acurácia e F1-macro de 0,94.",
+            "Classificação do risco de focos de incêndio na Amazônia Legal com aprendizado de máquina. Rede neural MLP comparada a um Random Forest com dados reais da NASA, do INPE e de clima: cerca de 76% de acurácia e F1-macro de 0,62.",
           stack: "Python, scikit-learn, Pandas",
           url: repo("Classifica-o-de-Risco-de-Queimada"),
         },
@@ -183,7 +212,7 @@ export const content = {
     skills: {
       title: "Competências",
       groups: [
-        { name: "Desenvolvimento", items: "Python, JavaScript e TypeScript, React, Django, HTML e CSS, APIs REST" },
+        { name: "Desenvolvimento", items: "C# e ASP.NET Core, Python, Django, JavaScript e TypeScript, React, HTML e CSS, APIs REST" },
         { name: "Dados", items: "SQL (CTEs, window functions, JSON), modelagem dimensional, arquitetura Medallion, dbt, Apache Hop, Airflow, Pandas" },
         { name: "BI", items: "Power BI, DAX, Power Query, segurança por linha (RLS)" },
         { name: "Bancos e infraestrutura", items: "SQL Server, Oracle, Azure, Docker, Git, Jenkins" },
@@ -279,7 +308,7 @@ export const content = {
     path: [
       { when: "2024", what: "Information Systems", detail: "Started at UFPA" },
       { when: "2025", what: "AI research", detail: "Undergraduate research and programming TA" },
-      { when: "Dec 2025", what: "Django developer", detail: "Web system in production on Azure" },
+      { when: "Nov 2025", what: "Django developer", detail: "Web system in production on Azure" },
       { when: "Mar 2026", what: "Data analyst", detail: "Pipelines, BI and databases" },
       { when: "Now", what: "Software and data" },
     ],
@@ -287,7 +316,7 @@ export const content = {
       title: "About",
       paragraphs: [
         "My work sits where software development meets data. At Revemar, a car dealership group operating across northern and northeastern Brazil, I handled the full data cycle: extraction from Oracle, transformation, loading into SQL Server and delivery in Power BI. I also built a web application for data entry that feeds the database and the reports.",
-        "Before that, I built an institutional system in Django deployed on Azure. At university, I research applications of neural networks to environmental data from the Amazon.",
+        "Today I work on a clinic-management ERP in C# and ASP.NET Core at FC Sistemas and on a Django system deployed on Azure at ASPARÁ. At university, I researched applications of neural networks to environmental data from the Amazon.",
         "I enjoy problems where code has to talk to the business: understand the rule, model the right data and ship something people actually use.",
       ],
     },
@@ -296,6 +325,18 @@ export const content = {
       stackLabel: "Stack",
       siteLabel: "Visit live site",
       items: [
+        {
+          role: "Full Stack Developer",
+          org: "FC Sistemas",
+          when: "Jul 2025 – Present",
+          points: [
+            "Features and fixes for NetDoctor Web, a clinic-management ERP moving from VB6 to C# and ASP.NET Core.",
+            "One branch per feature or fix, with pull requests and AI-assisted development (Claude Code).",
+            "Migration, restore and update of client SQL Server databases with T-SQL scripts.",
+            "Packages for remote updates, system installation, requirements gathering, training and support.",
+          ],
+          stack: "C#, ASP.NET Core, Entity Framework Core, SQL Server, JavaScript, PowerShell",
+        },
         {
           role: "Data Analyst",
           org: "Revemar",
@@ -314,11 +355,12 @@ export const content = {
         {
           role: "Django Developer",
           org: "ASPARÁ (public servants association)",
-          when: "Dec 2025 – Mar 2026",
+          when: "Nov 2025 – Present",
           points: [
             "Institutional web system in Django deployed to production on Azure, with authentication and multiple access levels.",
             "SQL Server database design for forms, users and permissions.",
             "Exploratory analysis of submitted forms with Pandas and Plotly.",
+            "83 automated tests, separate production and staging branches, and deployment with GitHub Actions.",
             "Worked directly with the association's management to define requirements, report progress and validate deliveries.",
           ],
           stack: "Python, Django, SQL Server, Azure, Pandas, Plotly",
@@ -330,7 +372,7 @@ export const content = {
           when: "2025 – 2026",
           points: [
             "Supervised models to classify wildfire risk in the Brazilian Legal Amazon, comparing an MLP neural network against a Random Forest baseline.",
-            "Owned the project pipeline: preprocessing, experimentation and evaluation. The MLP reached about 95% accuracy (0.94 macro F1).",
+            "Owned the project pipeline: preprocessing, experimentation and evaluation. On real NASA, INPE and weather data, the MLP reached about 76% accuracy (0.62 macro F1).",
           ],
           stack: "Python, scikit-learn, Pandas",
         },
@@ -348,6 +390,22 @@ export const content = {
       repoLabel: "View repository",
       items: [
         {
+          name: "Claims reconciliation",
+          context: "Case study",
+          description:
+            "Matches customer claims to invoices, flags mismatches and routes unclear cases to human review. Includes 48 automated tests and a log of how AI was used and where it was corrected.",
+          stack: "Python, pandas, pytest",
+          url: repo("claims-reconciliation"),
+        },
+        {
+          name: "Cambará",
+          context: "Case study",
+          description:
+            "Real estate sales system with sales and cancellations in database transactions, dashboards and an AI assistant that turns questions into read-only SQL.",
+          stack: "Python, Django, SQLite, Docker, Gemini",
+          url: repo("realestate-ops-dashboard"),
+        },
+        {
           name: "Excel Online",
           context: "Professional, Revemar",
           description:
@@ -359,15 +417,15 @@ export const content = {
           name: "Bus tracking pipeline",
           context: "Personal",
           description:
-            "High-frequency ELT pipeline with real-time bus positions from São Paulo (Olho Vivo API). Raw JSON in the bronze layer, layered transformations and data quality tests in dbt, orchestration with Airflow running on Docker.",
-          stack: "Python, dbt, Apache Airflow, Docker, Azure SQL",
+            "ELT pipeline with real-time bus positions from São Paulo (Olho Vivo API). Raw JSON in the bronze layer and transformation in dbt. In progress: tests, gold layer and Airflow scheduling.",
+          stack: "Python, dbt, Docker, Azure SQL",
           url: repo("bus-tracking-pipeline"),
         },
         {
           name: "Wildfire risk classification",
           context: "Research, PIBIC/UFPA",
           description:
-            "Machine learning classification of wildfire risk in the Brazilian Legal Amazon. An MLP neural network compared against a Random Forest, reaching about 95% accuracy and 0.94 macro F1.",
+            "Machine learning classification of wildfire risk in the Brazilian Legal Amazon. An MLP neural network compared against a Random Forest on real NASA, INPE and weather data, reaching about 76% accuracy and 0.62 macro F1.",
           stack: "Python, scikit-learn, Pandas",
           url: repo("Classifica-o-de-Risco-de-Queimada"),
         },
@@ -384,7 +442,7 @@ export const content = {
     skills: {
       title: "Skills",
       groups: [
-        { name: "Development", items: "Python, JavaScript and TypeScript, React, Django, HTML and CSS, REST APIs" },
+        { name: "Development", items: "C# and ASP.NET Core, Python, Django, JavaScript and TypeScript, React, HTML and CSS, REST APIs" },
         { name: "Data", items: "SQL (CTEs, window functions, JSON), dimensional modeling, Medallion architecture, dbt, Apache Hop, Airflow, Pandas" },
         { name: "BI", items: "Power BI, DAX, Power Query, row-level security (RLS)" },
         { name: "Databases and infrastructure", items: "SQL Server, Oracle, Azure, Docker, Git, Jenkins" },
