@@ -100,7 +100,7 @@ export const content = {
           org: "FC Sistemas",
           when: "jul/2025 – atual",
           points: [
-            "Funcionalidades e correções no NetDoctor Web, ERP de gestão de clínicas em migração de VB6 para C# e ASP.NET Core.",
+            "Funcionalidades e correções no NetDoctor Web, ERP de gestão de clínicas em C# e ASP.NET Core.",
             "Uma branch por funcionalidade ou correção, com pull requests e desenvolvimento assistido por IA (Claude Code).",
             "Migração, restauração e atualização de bancos SQL Server de clientes com scripts T-SQL.",
             "Pacotes para atualização remota, instalação do sistema, levantamento de requisitos, treinamento e suporte.",
@@ -330,7 +330,7 @@ export const content = {
           org: "FC Sistemas",
           when: "Jul 2025 – Present",
           points: [
-            "Features and fixes for NetDoctor Web, a clinic-management ERP moving from VB6 to C# and ASP.NET Core.",
+            "Features and fixes for NetDoctor Web, a clinic-management ERP in C# and ASP.NET Core.",
             "One branch per feature or fix, with pull requests and AI-assisted development (Claude Code).",
             "Migration, restore and update of client SQL Server databases with T-SQL scripts.",
             "Packages for remote updates, system installation, requirements gathering, training and support.",
